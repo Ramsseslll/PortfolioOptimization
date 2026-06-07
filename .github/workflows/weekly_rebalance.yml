@@ -1,0 +1,36 @@
+name: Weekly Portfolio Rebalancing
+
+# Run every Monday at 9:00 AM UTC
+on:
+  schedule:
+    - cron: '0 9 * * 1'
+  workflow_dispatch:
+
+jobs:
+  rebalance-portfolio:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v3
+      
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.9'
+        
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+        
+    - name: Run Portfolio Optimization
+      run: python portfolio_optimizer.py
+      
+    - name: Commit and push updated results
+      run: |
+        git config --global user.name "github-actions[bot]"
+        git config --global user.email "github-actions[bot]@users.noreply.github.com"
+        git add efficient_frontier.png portfolio_weights.csv
+        git commit -m "Auto-rebalance: Weekly portfolio optimization update" || echo "No changes to commit"
+        git push
