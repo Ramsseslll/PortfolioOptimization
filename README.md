@@ -61,3 +61,4 @@ The optimized portfolio includes 10 diversified stocks:
 ```bash
 git clone https://github.com/YOUR_USERNAME/portfolio-optimization.git
 cd portfolio-optimization
+pip install -r requirements.txt
