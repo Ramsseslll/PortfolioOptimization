@@ -19,6 +19,14 @@ This project implements quantitative portfolio optimization techniques to:
 - **Automated Rebalancing**: Weekly portfolio optimization via GitHub Actions
 - **Diversified Portfolio**: 10 stocks across multiple sectors (Tech, Finance, Healthcare, Consumer)
 
+## Output Example
+
+- Optimal portfolio weights
+- Expected return / volatility / Sharpe ratio
+- $10,000 stock allocation (integer shares)
+- Efficient frontier chart (`efficient_frontier.png`)
+- CSV export of portfolio weights
+
 ## Methodology
 
 ### Modern Portfolio Theory (MPT)
